@@ -83,7 +83,6 @@ export const ui = {
       education: 'Education',
       jobs: [
         { when: '2023 – Present', role: 'Founder', org: 'Independent', d: 'Building AI-powered SaaS products for MENA. Creator of Laravel Guild (open source).' },
-        { when: '2021 – 2022', role: 'Senior Software Engineer (Remote)', org: 'Interior Define', d: 'Worked across the full product lifecycle: specs, design, development, deployment and maintenance of clean, scalable PHP.' },
         { when: '2018 – May 2025', role: 'Web Development Team Leader (Remote)', org: 'Coalition Technologies', d: 'Led delivery on time and within scope, coordinated stakeholders, reviewed code and solved performance problems. Laravel, PHP, MySQL, AWS.' },
         { when: '2016 – 2018', role: 'Senior Web Developer (Remote)', org: 'Coalition Technologies', d: 'Built sites on Laravel and Magento; integrated QuickBooks, WordPress, Google Analytics and other APIs; acceptance tests in Laravel.' },
         { when: '2015 – 2016', role: 'Development Team Lead', org: 'MiralNet', d: 'Managed a team of developers and multiple concurrent projects from design through release.' },
@@ -162,7 +161,6 @@ export const ui = {
       education: 'التعليم',
       jobs: [
         { when: '2023 – الآن', role: 'مؤسس', org: 'مستقل', d: 'أبني منتجات SaaS مدعومة بالذكاء الاصطناعي للمنطقة. مطوّر Laravel Guild مفتوح المصدر.' },
-        { when: '2021 – 2022', role: 'مهندس برمجيات أول (عن بُعد)', org: 'Interior Define', d: 'العمل على دورة حياة المنتج كاملة: المواصفات والتصميم والتطوير والنشر والصيانة، بكود PHP نظيف وقابل للتوسع.' },
         { when: '2018 – أيار 2025', role: 'قائد فريق تطوير الويب (عن بُعد)', org: 'Coalition Technologies', d: 'قيادة التسليم في الوقت وضمن النطاق، والتنسيق مع أصحاب المصلحة، ومراجعة الكود وحل مشاكل الأداء. Laravel وPHP وMySQL وAWS.' },
         { when: '2016 – 2018', role: 'مطوّر ويب أول (عن بُعد)', org: 'Coalition Technologies', d: 'بناء مواقع على Laravel وMagento، وربط QuickBooks وWordPress وGoogle Analytics وواجهات أخرى، واختبارات قبول في Laravel.' },
         { when: '2015 – 2016', role: 'قائد فريق التطوير', org: 'MiralNet', d: 'إدارة فريق من المطورين وعدة مشاريع متزامنة من التصميم حتى الإطلاق.' },
