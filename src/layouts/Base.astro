@@ -1,0 +1,107 @@
+---
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '@fontsource/ibm-plex-sans-arabic/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../styles/global.css';
+import { ui, href, switchHref, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  active?: 'home' | 'work' | 'resume' | 'blog';
+  noAlternate?: boolean;
+}
+
+const { lang, title, description, active, noAlternate = false } = Astro.props;
+const t = ui[lang];
+const pageTitle = title ? `${title} · ${t.name}` : `${t.name}: ${t.title}`;
+const desc = description ?? t.metaDescription;
+const path = Astro.url.pathname;
+const other: Lang = lang === 'en' ? 'ar' : 'en';
+const otherPath = switchHref(path, lang);
+const canonical = new URL(path, Astro.site);
+const ogImage = new URL('/og.jpg', Astro.site);
+const enPath = lang === 'en' ? path : otherPath;
+const arPath = lang === 'ar' ? path : otherPath;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={lang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {!noAlternate && (
+      <>
+        <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
+        <link rel="alternate" hreflang="ar" href={new URL(arPath, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(enPath, Astro.site)} />
+      </>
+    )}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/hamza-400.webp" />
+    <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_JO' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Hamza Alayed',
+      alternateName: 'حمزة العايد',
+      jobTitle: 'Founder & Senior Laravel Engineer',
+      url: 'https://hamzax.com',
+      image: 'https://hamzax.com/hamza.jpg',
+      address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' },
+      sameAs: ['https://www.linkedin.com/in/hamzaalayed', 'https://github.com/HamzaAlayed'],
+    })} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href={href(lang, '/')} aria-label={t.name}>hamza<span>x</span></a>
+        <nav class="nav" aria-label="Main">
+          <a href={href(lang, '/')} aria-current={active === 'home' ? 'page' : undefined}>{t.nav.home}</a>
+          <a href={href(lang, '/work/')} aria-current={active === 'work' ? 'page' : undefined}>{t.nav.work}</a>
+          <a href={href(lang, '/resume/')} aria-current={active === 'resume' ? 'page' : undefined}>{t.nav.resume}</a>
+          <a href={href(lang, '/blog/')} aria-current={active === 'blog' ? 'page' : undefined}>{t.nav.blog}</a>
+          <a class="lang" href={otherPath} hreflang={other} lang={other} aria-label={t.langSwitchLabel}>{t.langSwitch}</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© {year} {t.name}</span>
+        <span>{t.footer}</span>
+      </div>
+    </footer>
+    <script is:inline>
+      // Assemble contact details at runtime so scrapers don't harvest them from the HTML.
+      document.querySelectorAll('[data-obf]').forEach(function (el) {
+        var rev = function (s) { return s.split('').reverse().join(''); };
+        var kind = el.getAttribute('data-obf');
+        var v = rev(el.getAttribute('data-v'));
+        if (kind === 'mail') { v = v.replace('|', '@'); el.href = 'mailto:' + v; }
+        if (kind === 'tel') { el.href = 'tel:' + v.replace(/\s/g, ''); }
+        var out = el.querySelector('[data-out]');
+        if (out) out.textContent = v;
+      });
+    </script>
+  </body>
+</html>

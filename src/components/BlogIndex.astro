@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { ui, href, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const posts = (await getCollection('blog', (p) => p.data.lang === lang && !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<Base lang={lang} active="blog" title={t.blog.title} description={t.blog.intro}>
+  <section>
+    <h1>{t.blog.title}</h1>
+    <p class="lede" style="margin-top:1rem">{t.blog.intro}</p>
+  </section>
+  <section>
+    {posts.length === 0 ? <p>{t.latest.none}</p> : (
+      <ul class="posts">
+        {posts.map((p) => (
+          <li>
+            <a href={href(lang, `/blog/${p.id.replace(/^(en|ar)\//, '')}/`)}>
+              <span>
+                <span class="pt">{p.data.title}</span>
+                <span style="display:block;color:var(--muted);font-size:.95rem">{p.data.description}</span>
+              </span>
+              <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    <a class="more" href={href(lang === 'en' ? 'ar' : 'en', '/blog/')} hreflang={lang === 'en' ? 'ar' : 'en'}>{t.blog.other} <span class="arr">→</span></a>
+  </section>
+</Base>

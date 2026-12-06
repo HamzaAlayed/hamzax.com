@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Links from './Links.astro';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const w = t.work;
+---
+
+<Base lang={lang} active="work" title={w.title} description={w.intro}>
+  <section>
+    <h1>{w.title}</h1>
+    <p class="lede" style="margin-top:1rem">{w.intro}</p>
+  </section>
+
+  <section>
+    <div class="services">
+      {w.services.map((s) => (
+        <div class="card">
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">{w.howHeading}</h2>
+    <p>{w.how}</p>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">{w.contactHeading}</h2>
+    <p>{w.contactIntro}</p>
+    <Links lang={lang} />
+  </section>
+</Base>

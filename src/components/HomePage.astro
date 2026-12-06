@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Links from './Links.astro';
+import Icon from './Icon.astro';
+import { ui, href, GUILD_URL, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const posts = (await getCollection('blog', (p) => p.data.lang === lang && !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const fmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<Base lang={lang} active="home">
+  <section>
+    <div class="hero">
+      <img src="/hamza.webp" width="800" height="800" alt={t.name} fetchpriority="high" />
+      <div>
+        <h1>{t.name}</h1>
+        <p class="title">{t.title}</p>
+      </div>
+    </div>
+    <div class="hero-text">
+      <p class="tagline">{t.tagline}</p>
+      <p class="subline">{t.subline}</p>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href={href(lang, '/work/')}>{t.cta.work}</a>
+      <a class="btn" href={href(lang, '/blog/')}>{t.cta.blog}</a>
+      <a class="btn" href={href(lang, '/resume/')}>{t.cta.resume}</a>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">{t.links.heading}</h2>
+    <Links lang={lang} />
+  </section>
+
+  <section>
+    <h2 class="eyebrow">{t.about.heading}</h2>
+    <p>{t.about.p1}</p>
+    <p>{t.about.p2}</p>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">{t.now.heading}</h2>
+    <p>{t.now.intro}</p>
+    <div class="card">
+      <h3>Laravel Guild <span class="tag">{t.now.guildTag}</span></h3>
+      <p>{t.now.guildDesc}</p>
+      <a class="more" href={GUILD_URL} target="_blank" rel="noopener">{t.now.view} <span class="arr">→</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">{t.latest.heading}</h2>
+    {posts.length === 0 ? <p>{t.latest.none}</p> : (
+      <ul class="posts">
+        {posts.map((p) => (
+          <li>
+            <a href={href(lang, `/blog/${p.id.replace(/^(en|ar)\//, '')}/`)}>
+              <span class="pt">{p.data.title}</span>
+              <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+    <a class="more" href={href(lang, '/blog/')}>{t.latest.all} <span class="arr">→</span></a>
+  </section>
+</Base>

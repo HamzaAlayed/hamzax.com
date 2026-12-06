@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, href, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = t.resume;
+---
+
+<Base lang={lang} active="resume" title={r.title}>
+  <section>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap">
+      <div>
+        <h1>{t.name}</h1>
+        <p class="title" style="color:var(--accent-ink);font-weight:600;margin:.35rem 0 0">{t.title}</p>
+        <p style="color:var(--muted);margin:.25rem 0 0">{lang === 'ar' ? 'عمّان، الأردن' : 'Amman, Jordan'} · hamzax.com</p>
+      </div>
+      <button class="btn no-print" type="button" onclick="window.print()" style="cursor:pointer;font:inherit;font-weight:600;color:inherit">{r.print}</button>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">{t.about.heading}</h2>
+    <p>{t.about.p1}</p>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">{r.experience}</h2>
+    <ol class="timeline">
+      {r.jobs.map((j) => (
+        <li>
+          <span class="when">{j.when}</span>
+          <div>
+            <span class="role">{j.role}</span> · <span class="org">{j.org}</span>
+            <p>{j.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">{r.skills}</h2>
+    <dl class="skills">
+      {r.skillGroups.map((g) => (
+        <div><dt>{g.t}</dt><dd>{g.d}</dd></div>
+      ))}
+    </dl>
+  </section>
+
+  <section>
+    <h2 class="eyebrow">{r.education}</h2>
+    <p><strong>{r.edu.degree}</strong><br /><span style="color:var(--muted)">{r.edu.school} · {r.edu.when}</span></p>
+  </section>
+
+  <section class="no-print">
+    <a class="btn primary" href={href(lang, '/work/')}>{t.cta.work}</a>
+  </section>
+</Base>

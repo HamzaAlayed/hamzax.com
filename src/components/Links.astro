@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import { ui, BOOKING_URL, WHATSAPP_URL, LINKEDIN_URL, GITHUB_URL, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const t = ui[lang].links;
+
+// Reversed in the HTML; reassembled by the script in Base.astro.
+const rev = (s: string) => s.split('').reverse().join('');
+const emails = ['hello|hamzax.com', 'hamza.m.alayed|gmail.com'];
+const phone = '+962 78 919 9799';
+---
+
+<ul class="links">
+  <li class="featured">
+    <a href={BOOKING_URL} target="_blank" rel="noopener">
+      <span class="ico"><Icon name="calendar" /></span>
+      <span class="label">{t.book}<span class="note">{t.bookNote}</span></span>
+      <span class="arrow" style="margin-inline-start:auto"><Icon name="arrow" /></span>
+    </a>
+  </li>
+  <li>
+    <a href={WHATSAPP_URL} target="_blank" rel="noopener">
+      <span class="ico"><Icon name="chat" /></span>
+      <span class="label">{t.whatsapp}</span>
+      <span class="val">wa.me</span>
+    </a>
+  </li>
+  {emails.map((e) => (
+    <li>
+      <a href="#" data-obf="mail" data-v={rev(e)}>
+        <span class="ico"><Icon name="mail" /></span>
+        <span class="label">{t.email}</span>
+        <span class="val" data-out></span>
+      </a>
+    </li>
+  ))}
+  {!compact && (
+    <li>
+      <a href="#" data-obf="tel" data-v={rev(phone)}>
+        <span class="ico"><Icon name="phone" /></span>
+        <span class="label">{t.phone}</span>
+        <span class="val" data-out></span>
+      </a>
+    </li>
+  )}
+  <li>
+    <a href={LINKEDIN_URL} target="_blank" rel="noopener me">
+      <span class="ico"><Icon name="briefcase" /></span>
+      <span class="label">{t.linkedin}</span>
+      <span class="val">/in/hamzaalayed</span>
+    </a>
+  </li>
+  <li>
+    <a href={GITHUB_URL} target="_blank" rel="noopener me">
+      <span class="ico"><Icon name="code" /></span>
+      <span class="label">{t.github}</span>
+      <span class="val">@HamzaAlayed</span>
+    </a>
+  </li>
+</ul>

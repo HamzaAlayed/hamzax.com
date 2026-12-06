@@ -1,0 +1,22 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { ui, href, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; post: CollectionEntry<'blog'> }
+const { lang, post } = Astro.props;
+const t = ui[lang];
+const { Content } = await render(post);
+const fmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Base lang={lang} active="blog" title={post.data.title} description={post.data.description} noAlternate>
+  <article>
+    <h1>{post.data.title}</h1>
+    <p class="post-meta"><time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time></p>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  <p style="margin-top:3rem"><a class="more" href={href(lang, '/blog/')}><span class="arr">←</span> {t.blog.back}</a></p>
+</Base>
