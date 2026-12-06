@@ -7,9 +7,37 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const w = t.work;
+const url = new URL(Astro.url.pathname, 'https://hamzax.com').href;
+const faqPage = {
+  '@type': 'FAQPage',
+  '@id': url + '#faq',
+  url,
+  inLanguage: lang,
+  mainEntity: w.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+const services = {
+  '@type': 'ItemList',
+  '@id': url + '#services',
+  name: w.title,
+  itemListElement: w.services.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Service',
+      name: s.t,
+      description: s.d,
+      provider: { '@id': 'https://hamzax.com/#person' },
+      areaServed: 'Worldwide',
+    },
+  })),
+};
 ---
 
-<Base lang={lang} active="work" title={w.title} description={w.intro}>
+<Base lang={lang} active="work" title={w.title} description={w.intro} schema={[services, faqPage]}>
   <section>
     <h1>{w.title}</h1>
     <p class="lede" style="margin-top:1rem">{w.intro}</p>
@@ -35,5 +63,17 @@ const w = t.work;
     <h2 class="eyebrow">{w.contactHeading}</h2>
     <p>{w.contactIntro}</p>
     <Links lang={lang} />
+  </section>
+
+  <section>
+    <h2 class="eyebrow">{w.faqHeading}</h2>
+    <div class="faq">
+      {w.faq.map((f) => (
+        <div>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))}
+    </div>
   </section>
 </Base>

@@ -168,6 +168,11 @@ section + section { margin-top: 3.5rem; }
   content: '0' counter(s); font-family: var(--mono); font-size: 0.8rem; color: var(--accent-ink); display: block; margin-bottom: 0.4rem;
 }
 
+/* ---------- faq ---------- */
+.faq > div { padding-block: 1rem; border-block-end: 1px solid var(--line); }
+.faq h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+.faq p { margin: 0; color: var(--muted); }
+
 /* ---------- posts ---------- */
 .posts { list-style: none; padding: 0; margin: 0; }
 .posts li { border-block-end: 1px solid var(--line); }

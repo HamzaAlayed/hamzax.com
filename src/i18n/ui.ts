@@ -74,6 +74,15 @@ export const ui = {
       how: 'Fixed-scope projects or a monthly retainer. Remote, on Amman time (UTC+3).',
       contactHeading: 'Get in touch',
       contactIntro: 'The fastest way is a short call. Email and WhatsApp work too.',
+      faqHeading: 'Frequently asked questions',
+      faq: [
+        { q: 'Who is Hamza Alayed?', a: 'Hamza Alayed is a founder and senior Laravel engineer based in Amman, Jordan. He has written PHP since 2011, led remote development teams for US companies until 2025, and builds AI-powered, Arabic-first SaaS products for the Middle East and North Africa.' },
+        { q: 'Is Hamza available for freelance or contract Laravel work?', a: 'Yes. He takes on a small number of client engagements: Laravel builds and rescues, AI features inside existing Laravel apps, Arabic-first products, and technical leadership for startups. Work is fixed-scope or a monthly retainer, fully remote.' },
+        { q: 'Does Hamza build Arabic and right-to-left (RTL) products?', a: 'Yes. Bilingual Arabic/English products with proper right-to-left layout are a core focus of his work, including this website.' },
+        { q: 'What is Laravel Guild?', a: "Laravel Guild is Hamza's open-source project on GitHub: a team of 18 AI agent roles, plus workflow playbooks and cookbooks, for doing Laravel work with Claude Code." },
+        { q: 'Which time zone does Hamza work in?', a: 'Amman, Jordan (UTC+3). He works remotely with clients in other regions.' },
+        { q: 'How can I contact Hamza?', a: 'Book an intro call through his Google Calendar booking link, message him on WhatsApp, or email him. All contact options are on hamzax.com/work.' },
+      ],
     },
     resume: {
       title: 'Resume',
@@ -152,6 +161,15 @@ export const ui = {
       how: 'مشاريع بنطاق محدد أو اشتراك شهري. عن بُعد، بتوقيت عمّان (UTC+3).',
       contactHeading: 'تواصل معي',
       contactIntro: 'أسرع طريقة هي مكالمة قصيرة. ويمكنك أيضًا مراسلتي بالبريد أو واتساب.',
+      faqHeading: 'أسئلة شائعة',
+      faq: [
+        { q: 'من هو حمزة العايد؟', a: 'حمزة العايد مؤسس ومهندس Laravel أول من عمّان، الأردن. يبرمج بلغة PHP منذ 2011، وقاد فرق تطوير عن بُعد لشركات أمريكية حتى 2025، ويبني منتجات SaaS مدعومة بالذكاء الاصطناعي، بالعربية أولًا، لأسواق الشرق الأوسط وشمال أفريقيا.' },
+        { q: 'هل حمزة متاح للعمل الحر أو التعاقد على مشاريع Laravel؟', a: 'نعم. يعمل مع عدد محدود من العملاء في: بناء وإنقاذ مشاريع Laravel، وإضافة ميزات الذكاء الاصطناعي إلى تطبيقات Laravel القائمة، والمنتجات بالعربية أولًا، والقيادة التقنية للشركات الناشئة. العمل بنطاق محدد أو اشتراك شهري، وعن بُعد بالكامل.' },
+        { q: 'هل يبني حمزة منتجات عربية تدعم الكتابة من اليمين لليسار؟', a: 'نعم. المنتجات ثنائية اللغة (عربي/إنجليزي) مع دعم صحيح للكتابة من اليمين لليسار من أهم محاور عمله، ومنها هذا الموقع.' },
+        { q: 'ما هو Laravel Guild؟', a: 'Laravel Guild مشروع مفتوح المصدر لحمزة على GitHub: فريق من 18 دورًا لوكلاء الذكاء الاصطناعي، مع أدلة عمل ووصفات جاهزة، لتنفيذ أعمال Laravel باستخدام Claude Code.' },
+        { q: 'في أي منطقة زمنية يعمل حمزة؟', a: 'بتوقيت عمّان، الأردن (UTC+3). ويعمل عن بُعد مع عملاء من مناطق أخرى.' },
+        { q: 'كيف يمكنني التواصل مع حمزة؟', a: 'احجز مكالمة تعارف عبر رابط الحجز في تقويم Google، أو راسله على واتساب أو بالبريد الإلكتروني. كل وسائل التواصل موجودة في hamzax.com/ar/work.' },
+      ],
     },
     resume: {
       title: 'السيرة الذاتية',

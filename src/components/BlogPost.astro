@@ -7,10 +7,25 @@ interface Props { lang: Lang; post: CollectionEntry<'blog'> }
 const { lang, post } = Astro.props;
 const t = ui[lang];
 const { Content } = await render(post);
+const url = new URL(Astro.url.pathname, 'https://hamzax.com').href;
+const article = {
+  '@type': 'BlogPosting',
+  '@id': url + '#article',
+  url,
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  inLanguage: lang,
+  author: { '@id': 'https://hamzax.com/#person' },
+  publisher: { '@id': 'https://hamzax.com/#person' },
+  image: 'https://hamzax.com/og.jpg',
+  isPartOf: { '@id': 'https://hamzax.com/#website' },
+  mainEntityOfPage: url,
+};
 const fmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<Base lang={lang} active="blog" title={post.data.title} description={post.data.description} noAlternate>
+<Base lang={lang} active="blog" title={post.data.title} description={post.data.description} noAlternate ogType="article" schema={[article]}>
   <article>
     <h1>{post.data.title}</h1>
     <p class="post-meta"><time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time></p>

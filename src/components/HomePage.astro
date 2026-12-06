@@ -11,10 +11,19 @@ const t = ui[lang];
 const posts = (await getCollection('blog', (p) => p.data.lang === lang && !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
+const profile = {
+  '@type': 'ProfilePage',
+  '@id': new URL(Astro.url.pathname, 'https://hamzax.com').href + '#page',
+  url: new URL(Astro.url.pathname, 'https://hamzax.com').href,
+  name: t.name,
+  inLanguage: lang,
+  mainEntity: { '@id': 'https://hamzax.com/#person' },
+  isPartOf: { '@id': 'https://hamzax.com/#website' },
+};
 const fmt = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
 
-<Base lang={lang} active="home">
+<Base lang={lang} active="home" ogType="profile" schema={[profile]}>
   <section>
     <div class="hero">
       <img src="/hamza.webp" width="800" height="800" alt={t.name} fetchpriority="high" />

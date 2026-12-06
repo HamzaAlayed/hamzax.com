@@ -6,9 +6,19 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const r = t.resume;
+const url = new URL(Astro.url.pathname, 'https://hamzax.com').href;
+const profile = {
+  '@type': 'ProfilePage',
+  '@id': url + '#page',
+  url,
+  name: `${r.title} · ${t.name}`,
+  inLanguage: lang,
+  mainEntity: { '@id': 'https://hamzax.com/#person' },
+  isPartOf: { '@id': 'https://hamzax.com/#website' },
+};
 ---
 
-<Base lang={lang} active="resume" title={r.title}>
+<Base lang={lang} active="resume" title={r.title} ogType="profile" schema={[profile]}>
   <section>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap">
       <div>

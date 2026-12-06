@@ -13,9 +13,12 @@ interface Props {
   description?: string;
   active?: 'home' | 'work' | 'resume' | 'blog';
   noAlternate?: boolean;
+  /** Extra JSON-LD nodes for this page (merged into one @graph). */
+  schema?: Record<string, unknown>[];
+  ogType?: 'website' | 'article' | 'profile';
 }
 
-const { lang, title, description, active, noAlternate = false } = Astro.props;
+const { lang, title, description, active, noAlternate = false, schema = [], ogType = 'website' } = Astro.props;
 const t = ui[lang];
 const pageTitle = title ? `${title} · ${t.name}` : `${t.name}: ${t.title}`;
 const desc = description ?? t.metaDescription;
@@ -27,6 +30,32 @@ const ogImage = new URL('/og.jpg', Astro.site);
 const enPath = lang === 'en' ? path : otherPath;
 const arPath = lang === 'ar' ? path : otherPath;
 const year = new Date().getFullYear();
+
+const SITE = 'https://hamzax.com';
+const person = {
+  '@type': 'Person',
+  '@id': `${SITE}/#person`,
+  name: 'Hamza Alayed',
+  alternateName: 'حمزة العايد',
+  jobTitle: 'Founder & Senior Laravel Engineer',
+  description: ui.en.metaDescription,
+  url: SITE,
+  image: `${SITE}/hamza.jpg`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' },
+  knowsLanguage: ['en', 'ar'],
+  knowsAbout: ['PHP', 'Laravel', 'SaaS', 'Artificial intelligence', 'LLM integration', 'AI agents', 'Claude Code', 'Arabic RTL web development', 'Remote team leadership'],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: "Al-Balqa' Applied University" },
+  sameAs: ['https://www.linkedin.com/in/hamzaalayed', 'https://github.com/HamzaAlayed'],
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE}/#website`,
+  url: SITE,
+  name: 'Hamza Alayed',
+  inLanguage: ['en', 'ar'],
+  publisher: { '@id': `${SITE}/#person` },
+};
+const graph = { '@context': 'https://schema.org', '@graph': [person, website, ...schema] };
 ---
 
 <!doctype html>
@@ -48,7 +77,7 @@ const year = new Date().getFullYear();
     <link rel="apple-touch-icon" href="/hamza-400.webp" />
     <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={t.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
@@ -57,17 +86,7 @@ const year = new Date().getFullYear();
     <meta property="og:locale" content={lang === 'ar' ? 'ar_JO' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      name: 'Hamza Alayed',
-      alternateName: 'حمزة العايد',
-      jobTitle: 'Founder & Senior Laravel Engineer',
-      url: 'https://hamzax.com',
-      image: 'https://hamzax.com/hamza.jpg',
-      address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' },
-      sameAs: ['https://www.linkedin.com/in/hamzaalayed', 'https://github.com/HamzaAlayed'],
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
   </head>
   <body>
     <header class="site-header">
